@@ -26,7 +26,25 @@ jobs:
       - name: Build debug APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          sed -i 's/mavenCentral()/mavenCentral(); jcenter()/g' build.gradle
+          cat > build.gradle <<'EOF'
+          buildscript {
+              repositories {
+                  google()
+                  mavenCentral()
+                  jcenter()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:3.5.4'
+              }
+          }
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+                  jcenter()
+              }
+          }
+          EOF
           set +e
           /tmp/gradle-5.6.4/bin/gradle assembleDebug --no-daemon > /tmp/build.log 2>&1
           code=$?

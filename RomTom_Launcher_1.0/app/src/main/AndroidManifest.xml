@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.romtom.launcher">
+<application android:label="Rom&amp;Tom Launcher" android:icon="@drawable/ic_launcher" android:theme="@style/AppTheme">
+<activity android:name=".MainActivity" android:label="Rom&amp;Tom Launcher" android:launchMode="singleTask" android:stateNotNeeded="true" android:configChanges="orientation|screenSize|keyboardHidden">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+</activity></application></manifest>

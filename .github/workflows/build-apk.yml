@@ -22,11 +22,19 @@ jobs:
       - name: Install Gradle 5.6.4
         run: |
           wget -q https://services.gradle.org/distributions/gradle-5.6.4-bin.zip -O /tmp/gradle.zip
-          unzip -q /tmp/gradle.zip -d /opt
+          unzip -q /tmp/gradle.zip -d /tmp
       - name: Build debug APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          /opt/gradle-5.6.4/bin/gradle assembleDebug --no-daemon
+          sed -i 's/mavenCentral()/mavenCentral(); jcenter()/g' build.gradle
+          set +e
+          /tmp/gradle-5.6.4/bin/gradle assembleDebug --no-daemon > /tmp/build.log 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            msg=$(tail -n 30 /tmp/build.log | head -c 1500 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=GRADLE LOG::$msg"
+          fi
+          exit $code
       - uses: actions/upload-artifact@v4
         with:
           name: RomTom-Launcher-1.0-debug-apk
